@@ -60,54 +60,29 @@ By evaluating biological thermal limits, physical seafloor structure, and chemic
 
 ## Poster Reference List
 
-Knowlton, N., et al. (2021). Rebuilding Coral Reefs: A Decadal Grand Challenge. International Coral Reef Society and Future Earth Coasts. https://doi.org/10.53642/NRKY9386
-
-Ferrario, F., Beck, M. W., Storlazzi, C. D., Micheli, F., Shepard, C. C., & Airoldi, L. (2014). The effectiveness of coral reefs for coastal hazard risk reduction and adaptation. Nature Communications, 5(1), 3794. https://doi.org/10.1038/ncomms4794
-
-Costanza, R., de Groot, R., Sutton, P., van der Ploeg, S., Anderson, S. J., Kubiszewski, I., Farber, S., & Turner, R. K. (2014). Changes in the global value of ecosystem services. Global Environmental Change, 26, 152–158. https://doi.org/10.1016/j.gloenvcha.2014.04.002
-
-LaJeunesse, T. C., Parkinson, J. E., Gabrielson, P. W., Jeong, H. J., Reimer, J. D., Voolstra, C. R., & Santos, S. R. (2018). Systematic revision of Symbiodiniaceae highlights the antiquity and diversity of coral endosymbionts. Current Biology, 28(16), 2570–2580.e6. https://doi.org/10.1016/j.cub.2018.07.008
-
-Hughes, T. P., et al. (2017). Global warming and recurrent mass bleaching of corals. Nature, 543(7645), 373–377. https://doi.org/10.1038/nature21707
-
-Bayraktarov, E., Saunders, M. I., Abdullah, S., Mills, M., Beher, J., Possingham, H. P., Mumby, P. J., & Lovelock, C. E. (2016). The cost and feasibility of marine coastal restoration. Ecological Applications, 26(4), 1055–1074. https://doi.org/10.1890/15-1077
-
-Boström-Einarsson, L., et al. (2020). Coral restoration – A systematic review of current methods, successes, failures and future directions. PLOS ONE, 15(1), e0226631. https://doi.org/10.1371/journal.pone.0226631
-
-Anthony, K. R. N., et al. (2020). Interventions to help coral reefs under global change—A complex decision challenge. PLOS ONE, 15(8), e0236399. https://doi.org/10.1371/journal.pone.0236399
-
-van Hooidonk, R., Maynard, J., Tamelander, J., Gove, J., Ahmadia, G., Raymundo, L., Williams, G., Heron, S. F., & Planes, S. (2016). Local-scale projections of coral reef futures and implications of the Paris Agreement. Scientific Reports, 6(1), 39666. https://doi.org/10.1038/srep39666
-
-Malczewski, J. (2006). GIS-based multicriteria decision analysis: A survey of the literature. International Journal of Geographical Information Science, 20(7), 703–726. https://doi.org/10.1080/13658810600661508
-
-Liu, G., et al. (2014). Reef-scale thermal stress monitoring of coral ecosystems: New 5-km global products from NOAA Coral Reef Watch. Remote Sensing, 6(11), 11579–11606. https://doi.org/10.3390/rs61111579
-
-Eyring, V., Bony, S., Meehl, G. A., Senior, C. A., Stevens, B., Stouffer, R. J., & Taylor, K. E. (2016). Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization. Geoscientific Model Development, 9(5), 1937–1958. https://doi.org/10.5194/gmd-9-1937-2016
-
-Kenyon, T. M., Doropoulos, C., Wolfe, K., Webb, G. E., Dove, S., Harris, D., & Mumby, P. J. (2023). Coral rubble dynamics in the Anthropocene and implications for reef recovery. Limnology and Oceanography, 68(1), 110–147. https://doi.org/10.1002/lno.12254
-
-Ostrander, C. E., McManus, M. A., DeCarlo, E. H., & Mackenzie, F. T. (2008). Temporal and spatial variability of freshwater plumes in a semienclosed estuarine–bay system. Estuaries and Coasts, 31(1), 192–203. https://doi.org/10.1007/s12237-007-9001-z
-
-Erftemeijer, P. L. A., Riegl, B., Hoeksema, B. W., & Todd, P. A. (2012). Environmental impacts of dredging and other sediment disturbances on corals: A review. Marine Pollution Bulletin, 64(9), 1737–1765. https://doi.org/10.1016/j.marpolbul.2012.05.008
-
-Lowe, R. J., Falter, J. L., Monismith, S. G., & Atkinson, M. J. (2009). Wave-driven circulation of a coastal reef–lagoon system. Journal of Physical Oceanography, 39(4), 873–893. https://doi.org/10.1175/2008JPO3958.1
-
-Saaty, T. L. (1980). The analytic hierarchy process: Planning, priority setting, resource allocation. McGraw-Hill.
-
-Levy, N., Berman, O., Yuval, M., Loya, Y., Treibitz, T., Tarazi, E., & Levy, O. (2022). Emerging 3D technologies for future reformation of coral reefs: Enhancing biodiversity using biomimetic structures based on designs by nature. Science of the Total Environment, 830, 154749. https://doi.org/10.1016/j.scitotenv.2022.154749
-
-Roepke, L. K., Brefeld, D., Soltmann, U., Randall, C. J., Negri, A. P., & Kunzmann, A. (2022). Antifouling coatings can reduce algal growth while preserving coral settlement. Scientific Reports, 12(1), 15935. https://doi.org/10.1038/s41598-022-19997-6
-
-Baums, I. B., et al. (2019). Considerations for maximizing the adaptive potential of restored coral populations in the western Atlantic. Ecological Applications, 29(8), e01978. https://doi.org/10.1002/eap.1978
-
-Glass, B. H., & Barott, K. L. (2025). Hypoxia threatens coral and sea anemone early life stages. Limnology and Oceanography, 70(3), 684–699. https://doi.org/10.1002/lno.12798
-
-Barott, K. L., et al. (2021). Coral bleaching response is unaltered following acclimatization to reefs with distinct environmental conditions. Proceedings of the National Academy of Sciences, 118(22), e2025435118. https://doi.org/10.1073/pnas.2025435118
-
-Gove, J. M., et al. (2023). Coral reefs benefit from reduced land–sea impacts under ocean warming. Nature, 621(7979), 536–542. https://doi.org/10.1038/s41586-023-06394-w
-
-Shore-Maggio, A., Aeby, G. S., & Callahan, S. M. (2018). Influence of salinity and sedimentation on Vibrio infection of the Hawaiian coral Montipora capitata. Diseases of Aquatic Organisms, 128(1), 63–71. https://doi.org/10.3354/dao03213
-
-Good, A. M., Epps, A., Coberly, M., Rodgers, K. S., Prouty, N. G., et al. (2025). Turbidity and sedimentation thresholds for Hawaiian corals in Kāneʻohe Bay. Coral Reefs, 44(6), 2065–2081. https://doi.org/10.1007/s00338-025-02752-4
-
-Caruso, C., Rocha de Souza, M., Ruiz-Jones, L., Conetta, D., Hancock, J., Hobbs, C., Hobbs, C., Kahkejian, V., Kitchen, R., Marin, C., Monismith, S., Madin, J., Gates, R. D., & Drury, C. (2022). Genetic patterns in Montipora capitata across an environmental mosaic in Kāneʻohe Bay, Oʻahu, Hawaiʻi. Molecular Ecology, 31(20), 5201–5213. https://doi.org/10.1111/mec.16655
+1. Knowlton, N., et al. (2021). Rebuilding Coral Reefs: A Decadal Grand Challenge. International Coral Reef Society and Future Earth Coasts. https://doi.org/10.53642/NRKY9386
+2. Ferrario, F., Beck, M. W., Storlazzi, C. D., Micheli, F., Shepard, C. C., & Airoldi, L. (2014). The effectiveness of coral reefs for coastal hazard risk reduction and adaptation. Nature Communications, 5(1), 3794. https://doi.org/10.1038/ncomms4794
+3. Costanza, R., de Groot, R., Sutton, P., van der Ploeg, S., Anderson, S. J., Kubiszewski, I., Farber, S., & Turner, R. K. (2014). Changes in the global value of ecosystem services. Global Environmental Change, 26, 152–158. https://doi.org/10.1016/j.gloenvcha.2014.04.002
+4. LaJeunesse, T. C., Parkinson, J. E., Gabrielson, P. W., Jeong, H. J., Reimer, J. D., Voolstra, C. R., & Santos, S. R. (2018). Systematic revision of Symbiodiniaceae highlights the antiquity and diversity of coral endosymbionts. Current Biology, 28(16), 2570–2580.e6. https://doi.org/10.1016/j.cub.2018.07.008
+5. Hughes, T. P., et al. (2017). Global warming and recurrent mass bleaching of corals. Nature, 543(7645), 373–377. https://doi.org/10.1038/nature21707
+6. Bayraktarov, E., Saunders, M. I., Abdullah, S., Mills, M., Beher, J., Possingham, H. P., Mumby, P. J., & Lovelock, C. E. (2016). The cost and feasibility of marine coastal restoration. Ecological Applications, 26(4), 1055–1074. https://doi.org/10.1890/15-1077
+7. Boström-Einarsson, L., et al. (2020). Coral restoration – A systematic review of current methods, successes, failures and future directions. PLOS ONE, 15(1), e0226631. https://doi.org/10.1371/journal.pone.0226631
+8. Anthony, K. R. N., et al. (2020). Interventions to help coral reefs under global change—A complex decision challenge. PLOS ONE, 15(8), e0236399. https://doi.org/10.1371/journal.pone.0236399
+9. van Hooidonk, R., Maynard, J., Tamelander, J., Gove, J., Ahmadia, G., Raymundo, L., Williams, G., Heron, S. F., & Planes, S. (2016). Local-scale projections of coral reef futures and implications of the Paris Agreement. Scientific Reports, 6(1), 39666. https://doi.org/10.1038/srep39666
+10. Malczewski, J. (2006). GIS-based multicriteria decision analysis: A survey of the literature. International Journal of Geographical Information Science, 20(7), 703–726. https://doi.org/10.1080/13658810600661508
+11. Liu, G., et al. (2014). Reef-scale thermal stress monitoring of coral ecosystems: New 5-km global products from NOAA Coral Reef Watch. Remote Sensing, 6(11), 11579–11606. https://doi.org/10.3390/rs61111579
+12. Eyring, V., Bony, S., Meehl, G. A., Senior, C. A., Stevens, B., Stouffer, R. J., & Taylor, K. E. (2016). Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization. Geoscientific Model Development, 9(5), 1937–1958. https://doi.org/10.5194/gmd-9-1937-2016
+13. Kenyon, T. M., Doropoulos, C., Wolfe, K., Webb, G. E., Dove, S., Harris, D., & Mumby, P. J. (2023). Coral rubble dynamics in the Anthropocene and implications for reef recovery. Limnology and Oceanography, 68(1), 110–147. https://doi.org/10.1002/lno.12254
+14. Ostrander, C. E., McManus, M. A., DeCarlo, E. H., & Mackenzie, F. T. (2008). Temporal and spatial variability of freshwater plumes in a semienclosed estuarine–bay system. Estuaries and Coasts, 31(1), 192–203. https://doi.org/10.1007/s12237-007-9001-z
+15. Erftemeijer, P. L. A., Riegl, B., Hoeksema, B. W., & Todd, P. A. (2012). Environmental impacts of dredging and other sediment disturbances on corals: A review. Marine Pollution Bulletin, 64(9), 1737–1765. https://doi.org/10.1016/j.marpolbul.2012.05.008
+16. Lowe, R. J., Falter, J. L., Monismith, S. G., & Atkinson, M. J. (2009). Wave-driven circulation of a coastal reef–lagoon system. Journal of Physical Oceanography, 39(4), 873–893. https://doi.org/10.1175/2008JPO3958.1
+17. Saaty, T. L. (1980). The analytic hierarchy process: Planning, priority setting, resource allocation. McGraw-Hill.
+18. Levy, N., Berman, O., Yuval, M., Loya, Y., Treibitz, T., Tarazi, E., & Levy, O. (2022). Emerging 3D technologies for future reformation of coral reefs: Enhancing biodiversity using biomimetic structures based on designs by nature. Science of the Total Environment, 830, 154749. https://doi.org/10.1016/j.scitotenv.2022.154749
+19. Roepke, L. K., Brefeld, D., Soltmann, U., Randall, C. J., Negri, A. P., & Kunzmann, A. (2022). Antifouling coatings can reduce algal growth while preserving coral settlement. Scientific Reports, 12(1), 15935. https://doi.org/10.1038/s41598-022-19997-6
+20. Baums, I. B., et al. (2019). Considerations for maximizing the adaptive potential of restored coral populations in the western Atlantic. Ecological Applications, 29(8), e01978. https://doi.org/10.1002/eap.1978
+21. Glass, B. H., & Barott, K. L. (2025). Hypoxia threatens coral and sea anemone early life stages. Limnology and Oceanography, 70(3), 684–699. https://doi.org/10.1002/lno.12798
+22. Barott, K. L., et al. (2021). Coral bleaching response is unaltered following acclimatization to reefs with distinct environmental conditions. Proceedings of the National Academy of Sciences, 118(22), e2025435118. https://doi.org/10.1073/pnas.2025435118
+23. Gove, J. M., et al. (2023). Coral reefs benefit from reduced land–sea impacts under ocean warming. Nature, 621(7979), 536–542. https://doi.org/10.1038/s41586-023-06394-w
+24. Shore-Maggio, A., Aeby, G. S., & Callahan, S. M. (2018). Influence of salinity and sedimentation on Vibrio infection of the Hawaiian coral Montipora capitata. Diseases of Aquatic Organisms, 128(1), 63–71. https://doi.org/10.3354/dao03213
+25. Good, A. M., Epps, A., Coberly, M., Rodgers, K. S., Prouty, N. G., et al. (2025). Turbidity and sedimentation thresholds for Hawaiian corals in Kāneʻohe Bay. Coral Reefs, 44(6), 2065–2081. https://doi.org/10.1007/s00338-025-02752-4
+26. Caruso, C., Rocha de Souza, M., Ruiz-Jones, L., Conetta, D., Hancock, J., Hobbs, C., Hobbs, C., Kahkejian, V., Kitchen, R., Marin, C., Monismith, S., Madin, J., Gates, R. D., & Drury, C. (2022). Genetic patterns in Montipora capitata across an environmental mosaic in Kāneʻohe Bay, Oʻahu, Hawaiʻi. Molecular Ecology, 31(20), 5201–5213. https://doi.org/10.1111/mec.16655
