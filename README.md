@@ -8,20 +8,60 @@
 **Brandon Wolk** · Master of Environmental Studies (MES) Capstone, University of Pennsylvania (2026)  
 *Primary Reader: Dr. Jill Ashey · Secondary Reader: Jack Murphy*
 
----
-
-> [!IMPORTANT]
-> **Executive Takeaway:** Under mid-century warming (`CMIP6 MIROC6`, `SSP2-4.5`), thermal stress overtakes physical depth as the primary limiting constraint across **97.0%** of Kāneʻohe Bay (up from `35.5%` historically). Viable space for active, in-water coral restoration contracts by **70.7%** (`2,566.53 ha → 752.90 ha`), requiring managers to concentrate stacked interventions within wave-flushed barrier reef refugia while scaling upland *ahupuaʻa* watershed protection across the remaining `90.3%` of the bay.
-
 This repository houses the reproducible Python preprocessing, climate downscaling, Multi-Criteria Decision Analysis (MCDA) normalization, and statistical validation pipeline used to evaluate environmental bottlenecks and optimize coral restoration strategies across Kāneʻohe Bay, Oʻahu, Hawaiʻi (`7,735.31 ha`).
 
+> [!IMPORTANT]
+> **Headline Result:** Under mid-century warming (`CMIP6 MIROC6`, `SSP2-4.5`), thermal stress overtakes physical depth as the primary limiting constraint across **97.0%** of Kāneʻohe Bay (up from `35.5%` historically). Viable space for active restoration contracts by **70.7%** (`2,566.53 ha → 752.90 ha`), requiring managers to concentrate stacked interventions within wave-flushed barrier reef refugia while scaling upland *ahupuaʻa* watershed protection across the remaining `90.3%` of the bay.
+
 ---
 
-## Key Findings & 2050 Management Blueprint
+## 1. End-to-End Modeling Workflow
 
-### Headline Metrics
+```mermaid
+flowchart LR
+    A["<b>01 Ingestion</b><br/>4-m LiDAR & Benthic"]:::navy --> B["<b>02 Climate</b><br/>CRW + CMIP6 MIROC6"]:::teal
+    B --> C["<b>03 Python MCDA</b><br/>IDW + AHP WLC"]:::teal
+    C --> D["<b>ArcGIS Pro</b><br/>LFA & Codes 1–4"]:::coral
+    D --> E["<b>04 Validation</b><br/>χ², OR & OR_MH"]:::navy
 
-| Metric | Historical (2000–2025) | Projected (2025–2050, SSP2-4.5) | Shift / Statistical Result |
+    classDef navy fill:#0f2c59,stroke:#0f2c59,color:#ffffff;
+    classDef teal fill:#1d6f8a,stroke:#1d6f8a,color:#ffffff;
+    classDef coral fill:#b83b3b,stroke:#b83b3b,color:#ffffff;
+```
+
+### Python Pipeline (`capstone/`)
+Four sequential Jupyter notebooks designed to run in Google Colab or a local Python 3.10+ environment:
+
+1. **`01_Data_Ingestion_and_Preprocessing.ipynb`**
+   - Void-fills raw 4-meter SOEST/NOAA airborne bathymetric LiDAR (`kaneohe_MB_Lidar_4m.asc` → `Kaneohe_Bathy_Final.tif`, `EPSG:6634`, `3,531 × 3,853` grid, 16 m²/pixel).
+   - Reprojects and clips NOAA NCCOS benthic habitat polygons (`Kaneohe_Benthic.shp`) to the Kāneʻohe Bay study domain (`7,735.31 ha`).
+2. **`02_Climate_Projections_and_Delta_Correction.ipynb`**
+   - Collapses daily 5-km NOAA Coral Reef Watch (CRW v3.1, 2000–2025) NetCDF archives into historical peak Degree Heating Weeks (`3.56–5.91 °C-weeks`) and mean SST (`24.79–25.06 °C`).
+   - Pulls `CMIP6 MIROC6` (`r1i1p1f1`, `Omon`, `tos`) projections under `SSP2-4.5` (2025–2050) via `intake-esm`, accumulates 3-month rolling monthly anomalies (`≥ 1.0 °C` above 1985–2014 MMM), and applies curvilinear-safe delta bias correction onto the local NOAA CRW grid (projected 2050 mean DHW: `9.25 °C-weeks`).
+3. **`03_MCDA_Spatial_Modeling.ipynb`**
+   - Locks all continuous layers onto the 4-m bathymetric master grid (`EPSG:6634`).
+   - Filters PacIOOS Clean Water Branch monitoring records (`n = 8` active stations), interpolates 4-m turbidity and salinity rasters via global `cKDTree` IDW (`power = 2`), and normalizes all inputs onto a `0.00–1.00` physiological suitability scale: DHW (`0.0–8.0 °C-weeks`), depth (`0.5–3.5 m = 1.00`; `0.2–0.5 m` & `3.5–6.0 m = 0.50`; else `0.00`), turbidity (`1.5–26.0 NTU`), and salinity (`20.0–35.0 ppt`).
+   - Synthesizes Historical and 2050 `SSP2-4.5` Restoration Suitability Index (RSI) rasters via AHP Weighted Linear Combination (`CR = 0.0079 < 0.05`: Biological DHW `54%`, Physical Bathymetry `30%`, Chemical Turbidity `8%`, Chemical Salinity `8%`).
+4. **`04_Statistical_Validation.ipynb`**
+   - Reproduces Pearson's Chi-Square (`χ²`) tests of independence, pairwise Odds Ratios (`OR`, Woolf 95% CI), and Mantel-Haenszel stratified Odds Ratios (`OR_MH`) from ArcGIS Pro `Tabulate Area` exports across geomorphic zones, benthic cover classes (`m_cover`), and live coral density tiers (`p_cover`).
+
+<details>
+<summary><strong>ArcGIS Pro Spatial Decision & Blueprint Workflow (Click to Expand)</strong></summary>
+
+Standardized 4-meter GeoTIFFs exported from Python were integrated with `Kaneohe_Benthic.shp` in ArcGIS Pro (v3.x):
+
+- **Weighted Linear Combination & Limiting Factor Analysis (`Raster Calculator`):** Verified continuous Historical and 2050 `SSP2-4.5` RSI grids (`Snap Raster` and `Mask` locked to `Normalized_Depth_Substrate.tif`) and executed pixel-wise nested `Con` diagnostics (`min[Biological, Physical, Chemical]`) to isolate the primary limiting constraint at every 4-m cell.
+- **Viability Reclassification (`Reclassify`):** Partitioned continuous RSI scores into **Unviable / Passive Protection (`RSI ≤ 0.452`)**, **Moderate Active Viability (`0.452 < RSI ≤ 0.600`)**, and **High Active Viability (`RSI > 0.600`)**, where `0.452` represents the empirical non-thermal suitability ceiling in Kāneʻohe Bay.
+- **Structural Intervention Routing (`Polygon to Raster` & `Con`):** Rasterized NOAA detailed seafloor structure (`d_struct`, `MAXIMUM_COMBINED_AREA`, 4 m) into `Benthic_Raster` and routed viable marine pixels (`RSI > 0.452`) into mutually exclusive Management Codes 1–4.
+- **Spatial Transitions & Management Blueprint (`Raster Calculator` & `Tabulate Area`):** Built the pixel-level transition matrix (`Historical × 10 + Predictive`) and cross-tabulated 2050 intervention footprints across 61 unique `Zone | m_cover (p_cover)` combinations (`ZDENSITY`).
+
+</details>
+
+---
+
+## 2. Key Findings & 2050 Management Blueprint
+
+| Metric | Historical (2000–2025) | Projected (2025–2050, SSP2-4.5) | Shift / Result |
 | :--- | :---: | :---: | :--- |
 | **Active Restoration Footprint (Codes 1–3)** | `2,566.53 ha` | **`752.90 ha`** | **−70.7% contraction** |
 | **Passive Protection & Watershed (Code 4)** | `5,168.78 ha` | **`6,982.40 ha`** | **+35.1% expansion** (`90.3%` of bay) |
@@ -32,73 +72,28 @@ This repository houses the reproducible Python preprocessing, climate downscalin
 
 | Code | Intervention Strategy | Target Seafloor (`d_struct`) | 2050 Area | Micro-Scale Spatial Targeting |
 | :---: | :--- | :--- | :---: | :--- |
-| **1** | **Assisted Gene Flow & Larval Seeding** | Consolidated reef frameworks (*Pavement, Aggregate Reef, Spur and Groove*) | **`559.41 ha`** | `89.9%` (`502.69 ha`) on the wave-flushed Barrier Reef Complex (Back Reef, Reef Flat, Reef Crest); `93.0%` (`467.42 ha`) currently holds macroalgae/turf and requires pre-clearing. |
+| **1** | **Assisted Gene Flow & Larval Seeding** | Consolidated reef frameworks (*Pavement, Aggregate Reef, Spur and Groove*) | **`559.41 ha`** | `89.9%` (`502.69 ha`) on the Barrier Reef Complex (Back Reef, Reef Flat, Reef Crest); `93.0%` (`467.42 ha`) currently holds macroalgae/turf and requires pre-clearing. |
 | **2** | **Substrate Engineering** | Shallow unconsolidated soft sediments (*Sand, Mud*) | **`145.16 ha`** | `68.3%` (`99.19 ha`) in deep tidal Channels (`51.25 ha`) and Lagoon margins (`47.94 ha`); uncolonized channel sediments hold `8.73×` higher viability odds than lagoon sediments. |
 | **3** | **Algae & Habitat Remediation** | Fragmented reef structures (*Rubble, Individual/Aggregated Patch Reef, Scattered Coral/Rock*) | **`48.33 ha`** | `94.8%` (`45.84 ha`) on outer Lagoon patch reefs (`33.65 ha`) and Back Reef (`12.19 ha`); `80.3%` (`27.03 ha`) of Lagoon Code 3 directly protects surviving live coral. |
 | **4** | **Passive Protection & Watershed Management** | All unviable pixels (`RSI ≤ 0.452`) & non-target classes | **`6,982.40 ha`** | Protects inner-lagoon broodstock as a candidate Genetic Donor Bank alongside upland *ahupuaʻa* watershed restoration. |
 
+> [!TIP]
+> **Resolving Simpson's Paradox in Coral Architecture:** Within historically viable reef footprints (`N = 179,481` pixels), patchy coral mosaics (`10% to <50%` cover) exhibit `1.73×` higher mid-century persistence odds than dense frameworks (`≥50%` cover; `χ² = 1,386.55, p < 0.001`). Bay-wide unadjusted totals invert this pattern due to complete thermal loss across the offshore Bank/Shelf and Fore Reef; stratifying by geomorphic zone via Mantel-Haenszel confirms patchy mosaics retain nearly double the survival odds (`OR_MH = 1.95`).
+
+---
+
+## 3. Software Standards & Data Availability
+
 > [!NOTE]
-> **Resolving Simpson's Paradox in Coral Architecture:** Within historically viable reef footprints (`N = 179,481` pixels), patchy coral mosaics (`10% to <50%` cover) exhibit `1.73×` higher mid-century persistence odds than dense coral frameworks (`≥50%` cover; `OR = 1.73`, 95% CI `[1.68, 1.78]`, `χ² = 1,386.55, p < 0.001`). Bay-wide unadjusted totals invert this pattern due to complete thermal loss across the offshore Bank/Shelf and Fore Reef; stratifying by geomorphic zone via Mantel-Haenszel confirms patchy mosaics retain nearly double the survival odds (`OR_MH = 1.95`).
+> - **Zenodo Archive (Data Lineage & Metadata):** https://doi.org/10.5281/zenodo.24905270 — Hosts the complete master data lineage workbook (`Master Kaneohe 2050 Data Lineage.xlsx`) documenting all raw sources, normalization thresholds, and processing steps.
+> - **Reproducible Spatial Outputs:** Due to GitHub file size limits, intermediate GeoTIFF rasters, NetCDF climate arrays, and ArcGIS Pro outputs are not stored here; all layers can be reproduced from open-access sources using Notebooks `01`–`04`.
+
+- **Spatial Reference System:** `NAD83(PA11) / UTM Zone 4N` (`EPSG:6634`) · **Resolution:** 4.0-m master grid (16 m²/pixel)
+- **Environment:** Python 3.10+ (`xarray`, `rioxarray`, `rasterio`, `geopandas`, `pyproj`, `netCDF4`, `intake-esm`, `numpy`, `pandas`, `scipy`); ArcGIS Pro v3.x (`Raster Calculator`, `Reclassify`, `Polygon to Raster`, `Dissolve`, `Tabulate Area`)
 
 ---
 
-## End-to-End Modeling Pipeline
-
-```mermaid
-flowchart LR
-    A["01 Ingestion & LiDAR<br/>4-m Bathymetry & Benthic"] --> B["02 Climate Downscaling<br/>NOAA CRW + CMIP6 MIROC6"]
-    B --> C["03 Python MCDA<br/>IDW Water Quality + AHP WLC"]
-    C --> D["ArcGIS Pro Blueprint<br/>LFA, RSI > 0.452, Codes 1–4"]
-    D --> E["04 Statistical Validation<br/>Chi-Square, OR & Mantel-Haenszel"]
-```
-
-### Python Pipeline (`capstone/`)
-
-The reproducible Python workflow is organized into four sequential Jupyter notebooks designed to run in Google Colab or a local Python 3.10+ environment:
-
-1. **`01_Data_Ingestion_and_Preprocessing.ipynb`**
-   - Void-fills raw 4-meter SOEST/NOAA airborne bathymetric LiDAR (`kaneohe_MB_Lidar_4m.asc` → `Kaneohe_Bathy_Final.tif`, `EPSG:6634`, `3,531 × 3,853` grid, 16 m²/pixel).
-   - Reprojects and clips NOAA NCCOS benthic habitat polygons (`Kaneohe_Benthic.shp`) to the Kāneʻohe Bay study domain (`7,735.31 ha`).
-2. **`02_Climate_Projections_and_Delta_Correction.ipynb`**
-   - Collapses daily 5-km NOAA Coral Reef Watch (CRW v3.1, 2000–2025) NetCDF archives into historical peak Degree Heating Weeks (`kaneohe_bay_CRW_DHW_2000_2025_max.tif`, `3.56–5.91 °C-weeks`) and mean Sea Surface Temperature (`kaneohe_bay_CRW_SST_2000_2025_mean.tif`, `24.79–25.06 °C`).
-   - Connects to the Pangeo CMIP6 cloud catalog (`intake-esm`) to pull `MIROC6` (`r1i1p1f1`, `Omon`, `tos`) projections under `SSP2-4.5` (2025–2050), accumulates 3-month rolling monthly anomalies (`≥ 1.0 °C` above the 1985–2014 Maximum Monthly Mean), and applies curvilinear-safe delta bias correction onto the local NOAA CRW grid (projected 2050 mean DHW: `9.25 °C-weeks`).
-3. **`03_MCDA_Spatial_Modeling.ipynb`**
-   - Locks all continuous layers onto the 4-meter bathymetric master grid (`EPSG:6634`).
-   - Filters PacIOOS Clean Water Branch monitoring records (`PacIOOS_CWB_WaterQuality.csv`) to Kāneʻohe Bay stations (`n = 8` active stations), aggregates by station mean, and interpolates continuous 4-m turbidity and salinity rasters via global `scipy.spatial.cKDTree` Inverse Distance Weighting (`IDW, power = 2`). Computes station-corrected historical SST (`SST_Historical_Corrected.tif`) and Euclidean ocean-to-land distance (`distance_transform_edt`) as standalone diagnostics.
-   - Normalizes inputs onto a `0.00–1.00` physiological suitability scale: linear inverse DHW (`0.0–8.0 °C-weeks`), three-tier LiDAR bathymetric depth (`0.5–3.5 m = 1.00`; `0.2–0.5 m` & `3.5–6.0 m = 0.50`; else `0.00`), linear inverse turbidity (`1.5–26.0 NTU`), and forward linear salinity (`20.0–35.0 ppt`).
-   - Synthesizes Historical and 2050 `SSP2-4.5` Restoration Suitability Index (RSI) rasters via Analytic Hierarchy Process (AHP) Weighted Linear Combination (`CR = 0.0079 < 0.05`: Biological DHW `54%`, Physical Bathymetry `30%`, Chemical Turbidity `8%`, Chemical Salinity `8%`).
-4. **`04_Statistical_Validation.ipynb`**
-   - Reproduces Pearson's Chi-Square (`χ²`) tests of independence, pairwise Odds Ratios (`OR`, Woolf 95% CI), and Mantel-Haenszel stratified Odds Ratios (`OR_MH`) from ArcGIS Pro `Tabulate Area` exports across geomorphic zones, benthic cover classes (`m_cover`), and live coral density tiers (`p_cover`).
-
-<details>
-<summary><strong>ArcGIS Pro Spatial Decision & Blueprint Workflow (Click to Expand)</strong></summary>
-
-Standardized 4-meter GeoTIFFs exported from Python were integrated with `Kaneohe_Benthic.shp` in ArcGIS Pro (v3.x):
-
-- **Weighted Linear Combination & Limiting Factor Analysis (`Raster Calculator`):** Verified continuous Historical and 2050 `SSP2-4.5` RSI grids (`Snap Raster` and `Mask` locked to `Normalized_Depth_Substrate.tif`) and executed pixel-wise nested `Con` diagnostics (`min[Biological, Physical, Chemical]`) to isolate the primary limiting constraint at every 4-m cell.
-- **Viability Reclassification (`Reclassify`):** Partitioned continuous RSI scores into three operational tiers: **Unviable / Passive Protection (`RSI ≤ 0.452`)**, **Moderate Active Viability (`0.452 < RSI ≤ 0.600`)**, and **High Active Viability (`RSI > 0.600`)**, where `0.452` represents the empirical non-thermal suitability ceiling in Kāneʻohe Bay.
-- **Structural Intervention Routing (`Polygon to Raster` & `Con`):** Rasterized NOAA detailed seafloor structure (`d_struct`, `MAXIMUM_COMBINED_AREA`, 4 m) into `Benthic_Raster` and routed viable marine pixels (`RSI > 0.452`) into mutually exclusive Management Codes 1–4.
-- **Spatial Transitions & Management Blueprint (`Raster Calculator` & `Tabulate Area`):** Built the pixel-level transition matrix (`Historical × 10 + Predictive`) and cross-tabulated 2050 intervention footprints across 61 unique `Zone | m_cover (p_cover)` combinations (`ZDENSITY`).
-
-</details>
-
----
-
-## Software Architecture & Data Availability
-
-| Component | Specification |
-| :--- | :--- |
-| **Spatial Reference System** | `NAD83(PA11) / UTM Zone 4N` (`EPSG:6634`) |
-| **Spatial Resolution** | 4.0-meter master grid (`3,531 × 3,853` pixels; 16 m²/pixel) |
-| **Python Stack** | Python 3.10+ (`xarray`, `rioxarray`, `rasterio`, `geopandas`, `pyproj`, `netCDF4`, `intake-esm`, `numpy`, `pandas`, `scipy`) |
-| **GIS Environment** | ArcGIS Pro v3.x (`Raster Calculator`, `Reclassify`, `Polygon to Raster`, `Dissolve`, `Tabulate Area`) |
-
-- **Zenodo Archive (Data Lineage & Metadata):** https://doi.org/10.5281/zenodo.24905270 — Hosts the complete master data lineage workbook (`Master Kaneohe 2050 Data Lineage.xlsx`) documenting all raw sources, normalization thresholds, and processing steps.
-- **Reproducible Spatial Outputs:** Due to GitHub file size limits, intermediate GeoTIFF rasters, NetCDF climate arrays, and ArcGIS Pro outputs are not stored in this repository; all spatial layers can be reproduced directly from open-access sources using Notebooks `01`–`04`.
-
----
-
-## References
+## 4. References
 
 <details>
 <summary><strong>Poster Reference List (Numbered 1–26 to Match Conference Poster — Click to Expand)</strong></summary>
